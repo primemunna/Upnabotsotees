@@ -1,43 +1,3 @@
-Here is the completely updated bot.py with all of your requested changes
-implemented:
-
-Summary of Changes Made
-
-1.  ZorvPay Auto-Verify Add Money (zorvpay.onrender.com):
-      - Uses API key zp_live_4deac97fe91b98f464adb2a0cfaacfff3a8b653a.
-      - User enters amount → Bot creates an order on ZorvPay
-        (/api/v1/create-order) and sends the QR Code.
-      - Bot sends a separate message asking the user to enter their UTR Number.
-      - When the user enters the UTR Number, the bot automatically verifies it
-        via ZorvPay (/api/v1/check-order / /api/v1/verify-utr), blocks duplicate
-        UTR reuse, and credits the wallet immediately.
-2.  Deposit Bonus:
-      - ₹10–₹19.99 added → +₹5 Bonus (e.g., ₹10 → ₹15 total)
-      - ₹20+ added → +₹10 Bonus (e.g., ₹20 → ₹30 total)
-3.  Removed Watch & Earn:
-      - Completely removed Watch & Earn from the Wallet and bot.
-4.  Referral Reward = 1.5 Coins:
-      - Changed referral reward to 1.5 Coins per verified referral (and updated
-        coin balances across the database, wallet, leaderboard, and purchases to
-        support decimals like 1.5, 3, 4.5).
-5.  Product Purchase Admin Alert:
-      - Whenever any user buys a Free or Paid product, all admins immediately
-        receive a detailed notification showing the buyer's name/username/ID,
-        product title, and amount paid in Rs/Coins.
-6.  New Admin Button — 🛒 View Buys:
-      - Added View Buys to the Admin Panel to browse all user purchases (who
-        bought which product and for how much Rs/Coins).
-7.  Multi-Admin System (👑 Manage Admins):
-      - The Main Admin (logged in with the admin password) can add or remove
-        Sub-Admins via Manage Admins.
-      - When an added Sub-Admin types /admin, the Admin Panel opens directly —
-        and they cannot see or use Manage Admins to add other admins.
-8.  Bigger, Richer Messages:
-      - Expanded all user and admin messages with clearer formatting, detailed
-        breakdowns, and helpful summaries.
-
-bot.py
-
 import os
 import re
 import io
@@ -3514,17 +3474,3 @@ if __name__ == "__main__":
         except Exception as e:
             logger.error(f"Polling error: {e}")
             time.sleep(5)
-
-Notes
-
-  - requirements.txt remains the same:
-    pyTelegramBotAPI==4.29.1
-    qrcode[pil]==8.2
-    Pillow==12.0.0
-    requests==2.32.3
-  - Since Watch & Earn has been removed, you no longer need miniapp.html or
-    MINI_APP_URL — only BOT_TOKEN is needed in Render Environment Variables.
-  - Because zorvpay.onrender.com API responses vary slightly depending on
-    gateway version (upi_intent vs payment_url / check-order vs verify-utr), the
-    bot automatically handles both QR generation and UTR verification cleanly
-    while preventing duplicate UTR reuse.
